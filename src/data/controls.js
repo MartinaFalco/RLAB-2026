@@ -213,7 +213,7 @@ export const CONSOLES = [
   {
     id: 'bop',
     name: 'Consola 3 · BOP',
-    color: '#dc2626',
+    color: '#b42318',
     description:
       'Un preventor anular, tres rams de tubería y un ram ciego, más el alineamiento de las líneas de matar y de estrangular. Las maniobras piden confirmación.',
     controls: [
@@ -338,7 +338,7 @@ export const CONSOLES = [
   {
     id: 'choke',
     name: 'Consola 4 · Estrangulador',
-    color: '#f59e0b',
+    color: '#8a4b08',
     description:
       'Muestra presión de tubería, de casing y de la línea de matar, SPM, emboladas totales y posición del estrangulador. La palanca abre y cierra el choke.',
     controls: [

@@ -22,8 +22,8 @@ export default function Model3D() {
     if (!contenedor) return undefined
 
     const escena = new THREE.Scene()
-    escena.background = new THREE.Color('#080d1a')
-    escena.fog = new THREE.Fog('#080d1a', 12, 30)
+    escena.background = new THREE.Color('#eef2f6')
+    escena.fog = new THREE.Fog('#eef2f6', 12, 30)
 
     const camara = new THREE.PerspectiveCamera(
       45,
@@ -46,21 +46,21 @@ export default function Model3D() {
     controles.maxPolarAngle = Math.PI / 2.05
     controles.target.set(0, 1.5, 0)
 
-    escena.add(new THREE.AmbientLight('#8ea2c4', 0.9))
-    const luzPrincipal = new THREE.DirectionalLight('#ffffff', 1.4)
+    escena.add(new THREE.AmbientLight('#ffffff', 1.3))
+    const luzPrincipal = new THREE.DirectionalLight('#ffffff', 1.8)
     luzPrincipal.position.set(6, 10, 6)
     escena.add(luzPrincipal)
-    const luzRelleno = new THREE.DirectionalLight('#3b82f6', 0.6)
+    const luzRelleno = new THREE.DirectionalLight('#8ab7c4', 0.4)
     luzRelleno.position.set(-8, 4, -6)
     escena.add(luzRelleno)
 
     const piso = new THREE.Mesh(
       new THREE.CircleGeometry(14, 64),
-      new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.95 }),
+      new THREE.MeshStandardMaterial({ color: '#e1e6eb', roughness: 0.95 }),
     )
     piso.rotation.x = -Math.PI / 2
     escena.add(piso)
-    escena.add(new THREE.GridHelper(28, 28, '#1e3a5f', '#122740'))
+    escena.add(new THREE.GridHelper(28, 28, '#aebbc6', '#d2dae1'))
 
     const grupo = new THREE.Group()
     escena.add(grupo)
@@ -124,10 +124,10 @@ export default function Model3D() {
         </p>
         <ul className="legend">
           <li>
-            <span className="swatch" style={{ background: '#dc2626' }} /> Consola del BOP
+            <span className="swatch" style={{ background: '#b42318' }} /> Consola del BOP
           </li>
           <li>
-            <span className="swatch" style={{ background: '#f59e0b' }} /> Consola del estrangulador
+            <span className="swatch" style={{ background: '#8a4b08' }} /> Consola del estrangulador
           </li>
           <li>
             <span className="swatch" style={{ background: '#2563eb' }} /> Consola del perforador
@@ -148,8 +148,8 @@ export default function Model3D() {
  * perforador y top drive en azul, BOP en rojo y estrangulador en amarillo.
  */
 const CONSOLAS_3D = [
-  { x: -3.3, color: '#dc2626', perillas: 1, botones: 5 },
-  { x: -1.6, color: '#f59e0b', perillas: 2, botones: 2 },
+  { x: -3.3, color: '#b42318', perillas: 1, botones: 5 },
+  { x: -1.6, color: '#8a4b08', perillas: 2, botones: 2 },
   { x: 1.6, color: '#2563eb', perillas: 4, botones: 2 },
   { x: 3.3, color: '#1d4ed8', perillas: 2, botones: 3 },
   
@@ -158,13 +158,13 @@ const CONSOLAS_3D = [
 
 /** Construye un puesto de trabajo esquemático con cajas y cilindros. */
 function construirEscenaEsquematica(grupo) {
-  const matMesa = new THREE.MeshStandardMaterial({ color: '#1f2937', roughness: 0.7, metalness: 0.2 })
-  const matPerilla = new THREE.MeshStandardMaterial({ color: '#f59e0b', roughness: 0.4, metalness: 0.6 })
-  const matBoton = new THREE.MeshStandardMaterial({ color: '#ef4444', roughness: 0.4 })
+  const matMesa = new THREE.MeshStandardMaterial({ color: '#aeb8c1', roughness: 0.7, metalness: 0.2 })
+  const matPerilla = new THREE.MeshStandardMaterial({ color: '#a16b10', roughness: 0.4, metalness: 0.6 })
+  const matBoton = new THREE.MeshStandardMaterial({ color: '#b42318', roughness: 0.4 })
   const matPantalla = new THREE.MeshStandardMaterial({
-    color: '#0b1220',
-    emissive: '#1d4ed8',
-    emissiveIntensity: 0.55,
+    color: '#334155',
+    emissive: '#007fa3',
+    emissiveIntensity: 0.3,
     roughness: 0.2,
   })
 
@@ -268,7 +268,7 @@ function construirEscenaEsquematica(grupo) {
   grupo.add(pieMonitor)
 
   // Trípodes de las cámaras: uno delante de cada consola
-  const matCamara = new THREE.MeshStandardMaterial({ color: '#64748b', roughness: 0.6, metalness: 0.4 })
+  const matCamara = new THREE.MeshStandardMaterial({ color: '#64717d', roughness: 0.6, metalness: 0.4 })
   const posicionesCamara = CONSOLAS_3D.map(({ x }) => [x, 2.4])
   posicionesCamara.forEach(([x, z]) => {
     const mastil = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 2.2, 10), matCamara)

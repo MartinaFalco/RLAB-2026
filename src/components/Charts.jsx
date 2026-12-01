@@ -67,27 +67,27 @@ export default function Charts({ samples, selected, onClear }) {
               <div className="chart-body">
                 <ResponsiveContainer width="100%" height={180}>
                   <LineChart data={datos} margin={{ top: 6, right: 12, bottom: 4, left: -12 }}>
-                    <CartesianGrid stroke="#1e293b" strokeDasharray="3 3" />
+                    <CartesianGrid stroke="#dde3ea" strokeDasharray="3 3" />
                     <XAxis
                       dataKey="s"
-                      tick={{ fill: '#94a3b8', fontSize: 11 }}
-                      stroke="#334155"
+                      tick={{ fill: '#58595b', fontSize: 11 }}
+                      stroke="#7b858f"
                       type="number"
                       domain={[-ventana, 0]}
                       tickFormatter={(v) => `${v}s`}
                     />
                     <YAxis
-                      tick={{ fill: '#94a3b8', fontSize: 11 }}
-                      stroke="#334155"
+                      tick={{ fill: '#58595b', fontSize: 11 }}
+                      stroke="#7b858f"
                       width={56}
                       domain={['auto', 'auto']}
                     />
                     <Tooltip
                       contentStyle={{
-                        background: '#0b1220',
-                        border: '1px solid #1e293b',
+                        background: '#ffffff',
+                        border: '1px solid #dde3ea',
                         borderRadius: 8,
-                        color: '#e2e8f0',
+                        color: '#2b2f36',
                       }}
                       labelFormatter={(v) => `${v} s`}
                       formatter={(v) => [`${v} ${ch.unit}`, ch.label]}

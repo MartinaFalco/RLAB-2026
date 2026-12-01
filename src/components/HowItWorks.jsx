@@ -43,7 +43,7 @@ const PANELES = [
   {
     n: 1,
     nombre: 'Consola del BOP',
-    color: '#dc2626',
+    color: '#b42318',
     instrumentos: [
       'Presión del acumulador',
       'Presión del manifold',
@@ -61,7 +61,7 @@ const PANELES = [
   {
     n: 2,
     nombre: 'Consola del estrangulador',
-    color: '#f59e0b',
+    color: '#8a4b08',
     instrumentos: [
       'Presión de tubería',
       'Presión de casing',
@@ -125,12 +125,12 @@ function Simulador() {
 
       <figure className="diagram">
         <svg viewBox="0 0 900 380" role="img" aria-label="Disposición de las consolas del simulador">
-          <rect x="0" y="0" width="900" height="380" fill="#0b1220" rx="12" />
+          <rect x="0" y="0" width="900" height="380" fill="#f8fafc" rx="12" />
 
           {/* mesa */}
-          <rect x="50" y="300" width="800" height="16" fill="#1f2937" rx="4" />
-          <rect x="70" y="316" width="14" height="50" fill="#1f2937" />
-          <rect x="816" y="316" width="14" height="50" fill="#1f2937" />
+          <rect x="50" y="300" width="800" height="16" fill="#c7d0d9" rx="4" />
+          <rect x="70" y="316" width="14" height="50" fill="#c7d0d9" />
+          <rect x="816" y="316" width="14" height="50" fill="#c7d0d9" />
 
           {/* consolas de pie */}
           {PANELES.map((p, i) => {
@@ -138,13 +138,13 @@ function Simulador() {
             return (
               <g key={p.n} transform={`translate(${x} 120)`}>
                 <rect width="130" height="180" rx="10" fill={p.color} opacity="0.9" />
-                <circle cx="42" cy="42" r="20" fill="#e2e8f0" />
-                <circle cx="90" cy="42" r="20" fill="#e2e8f0" />
-                <rect x="26" y="82" width="78" height="20" rx="3" fill="#0b1220" stroke="#38bdf8" />
-                <circle cx="40" cy="130" r="11" fill="#f59e0b" />
-                <circle cx="66" cy="130" r="11" fill="#f59e0b" />
-                <circle cx="92" cy="130" r="11" fill="#ef4444" />
-                <circle cx="-6" cy="-6" r="16" fill="#ef4444" />
+                <circle cx="42" cy="42" r="20" fill="#ffffff" />
+                <circle cx="90" cy="42" r="20" fill="#ffffff" />
+                <rect x="26" y="82" width="78" height="20" rx="3" fill="#e8eef3" stroke="#007fa3" />
+                <circle cx="40" cy="130" r="11" fill="#a86700" />
+                <circle cx="66" cy="130" r="11" fill="#a86700" />
+                <circle cx="92" cy="130" r="11" fill="#b42318" />
+                <circle cx="-6" cy="-6" r="16" fill="#b42318" />
                 <text x="-6" y="-1" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700">
                   {p.n}
                 </text>
@@ -154,19 +154,19 @@ function Simulador() {
 
           {/* notebook y monitor */}
           <g transform="translate(410 190)">
-            <rect width="80" height="70" rx="6" fill="#1f2937" stroke="#475569" />
-            <rect x="8" y="8" width="64" height="40" rx="3" fill="#0b1220" stroke="#38bdf8" />
-            <rect y="74" width="80" height="8" rx="3" fill="#334155" />
-            <circle cx="-6" cy="-6" r="16" fill="#ef4444" />
+            <rect width="80" height="70" rx="6" fill="#c7d0d9" stroke="#7b858f" />
+            <rect x="8" y="8" width="64" height="40" rx="3" fill="#e8eef3" stroke="#007fa3" />
+            <rect y="74" width="80" height="8" rx="3" fill="#b7c1ca" />
+            <circle cx="-6" cy="-6" r="16" fill="#b42318" />
             <text x="-6" y="-1" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700">
               5
             </text>
           </g>
 
           <g transform="translate(370 70)">
-            <rect width="160" height="90" rx="6" fill="#1f2937" stroke="#475569" />
-            <rect x="8" y="8" width="144" height="74" rx="3" fill="#0b1220" stroke="#38bdf8" />
-            <circle cx="-6" cy="-6" r="16" fill="#ef4444" />
+            <rect width="160" height="90" rx="6" fill="#c7d0d9" stroke="#7b858f" />
+            <rect x="8" y="8" width="144" height="74" rx="3" fill="#e8eef3" stroke="#007fa3" />
+            <circle cx="-6" cy="-6" r="16" fill="#b42318" />
             <text x="-6" y="-1" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="700">
               6
             </text>
@@ -243,8 +243,8 @@ function Resumen() {
 
       <h3>Las dos líneas de remotización</h3>
       <p>
-        <strong>Línea A · Remotización asistida.</strong> Cuatro cámaras HD transmiten el estado de las
-        consolas; la notebook se opera con software de escritorio remoto y un
+        <strong>Línea A · Remotización asistida.</strong> Un video en vivo transmite en una sola vista
+        las cuatro consolas; la notebook se opera con software de escritorio remoto y un
         operador local ejecuta las acciones físicas indicadas por audio o chat. Es la vía de menor costo
         y la que permite un piloto en pocas semanas.
       </p>
@@ -258,24 +258,24 @@ function Resumen() {
       <h3>Esquema de conexión</h3>
       <figure className="diagram">
         <svg viewBox="0 0 960 300" role="img" aria-label="Arquitectura de conexión del laboratorio remoto">
-          <rect x="0" y="0" width="960" height="300" fill="#0b1220" rx="12" />
+          <rect x="0" y="0" width="960" height="300" fill="#f8fafc" rx="12" />
 
-          <Box x={20} y={100} w={160} h={80} color="#38bdf8" title="Navegador" sub="Interfaz web React" />
+          <Box x={20} y={100} w={160} h={80} color="#007fa3" title="Navegador" sub="Interfaz web React" />
           <Arrow x1={180} y1={140} x2={250} y2={140} label="HTTPS / WSS" />
 
-          <Box x={250} y={100} w={160} h={80} color="#a78bfa" title="Plataforma R-Lab" sub="Turnos y autenticación" />
+          <Box x={250} y={100} w={160} h={80} color="#7040a0" title="Plataforma R-Lab" sub="Turnos y autenticación" />
           <Arrow x1={410} y1={140} x2={480} y2={140} label="Token de sesión" />
 
-          <Box x={480} y={40} w={180} h={80} color="#4ade80" title="Gateway" sub="Raspberry Pi 5 + FastAPI" />
-          <Box x={480} y={170} w={180} h={80} color="#fbbf24" title="Video" sub="Elgato HD60 X + notebook" />
+          <Box x={480} y={40} w={180} h={80} color="#3d7c1d" title="Gateway" sub="Raspberry Pi 5 + FastAPI" />
+          <Box x={480} y={170} w={180} h={80} color="#8a4b08" title="Video" sub="Elgato HD60 X + notebook" />
 
           <Arrow x1={660} y1={80} x2={740} y2={80} label="USB" />
           <Arrow x1={660} y1={210} x2={740} y2={210} label="Streams" />
 
-          <Box x={740} y={40} w={190} h={80} color="#f97316" title="PoKeys57U" sub="Nema 17 · solenoide JF0530B" />
-          <Box x={740} y={170} w={190} h={80} color="#22d3ee" title="4 cámaras Brio 100" sub="Una por consola física" />
+          <Box x={740} y={40} w={190} h={80} color="#a34a00" title="PoKeys57U" sub="Nema 17 · solenoide JF0530B" />
+          <Box x={740} y={170} w={190} h={80} color="#007fa3" title="Video en vivo" sub="4 consolas en una vista" />
 
-          <text x="835" y="140" textAnchor="middle" fill="#94a3b8" fontSize="12">
+          <text x="835" y="140" textAnchor="middle" fill="#58595b" fontSize="12">
             ▼ consolas portátiles del ESIM-PDS9B ▼
           </text>
         </svg>
@@ -301,11 +301,11 @@ function Resumen() {
 function Box({ x, y, w, h, color, title, sub }) {
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx="10" fill="#111a2e" stroke={color} strokeWidth="2" />
+      <rect x={x} y={y} width={w} height={h} rx="10" fill="#ffffff" stroke={color} strokeWidth="2" />
       <text x={x + w / 2} y={y + h / 2 - 4} textAnchor="middle" fill={color} fontSize="15" fontWeight="700">
         {title}
       </text>
-      <text x={x + w / 2} y={y + h / 2 + 18} textAnchor="middle" fill="#94a3b8" fontSize="12">
+      <text x={x + w / 2} y={y + h / 2 + 18} textAnchor="middle" fill="#58595b" fontSize="12">
         {sub}
       </text>
     </g>
@@ -315,9 +315,9 @@ function Box({ x, y, w, h, color, title, sub }) {
 function Arrow({ x1, y1, x2, y2, label }) {
   return (
     <g>
-      <line x1={x1} y1={y1} x2={x2 - 8} y2={y2} stroke="#475569" strokeWidth="2" />
-      <polygon points={`${x2},${y2} ${x2 - 10},${y2 - 5} ${x2 - 10},${y2 + 5}`} fill="#475569" />
-      <text x={(x1 + x2) / 2} y={y1 - 10} textAnchor="middle" fill="#64748b" fontSize="11">
+      <line x1={x1} y1={y1} x2={x2 - 8} y2={y2} stroke="#7b858f" strokeWidth="2" />
+      <polygon points={`${x2},${y2} ${x2 - 10},${y2 - 5} ${x2 - 10},${y2 + 5}`} fill="#7b858f" />
+      <text x={(x1 + x2) / 2} y={y1 - 10} textAnchor="middle" fill="#58595b" fontSize="11">
         {label}
       </text>
     </g>
@@ -325,7 +325,7 @@ function Arrow({ x1, y1, x2, y2, label }) {
 }
 
 const HARDWARE = [
-  ['Cámaras Logitech Brio 100 Full HD (×4)', 'Video en vivo de las cuatro consolas'],
+  ['Video en vivo compuesto en OBS', 'Una vista con las cuatro consolas'],
   ['Capturadora Elgato HD60 X', 'Captura y compone la señal de video'],
   ['Raspberry Pi 5 + SSD 512 GB', 'Gateway de control y registro de telemetría'],
   ['Hub USB 3.0 Vention 7 puertos', 'Conexión de cámaras y periféricos'],

@@ -1,5 +1,5 @@
 import { memo, useState } from 'react'
-import { CAMERAS, cameraKind } from '../config'
+import { CAMERAS, LIVE_URL, cameraKind } from '../config'
 import CameraSetup from './CameraSetup'
 import LocalCamera from './LocalCamera'
 
@@ -11,6 +11,34 @@ import LocalCamera from './LocalCamera'
 function CameraGrid() {
   const [assignmentRevision, setAssignmentRevision] = useState(0)
   const [isAssignmentOpen, setIsAssignmentOpen] = useState(false)
+
+  if (LIVE_URL) {
+    return (
+      <figure className="camera live-camera">
+        <div className="live-frame">
+          <iframe
+            src={LIVE_URL}
+            title="RLAB 2026"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+        <figcaption>
+          <span className="rec" aria-hidden="true" />
+          Vista general del laboratorio · En vivo
+        </figcaption>
+        <a
+          className="live-link"
+          href="https://www.youtube.com/watch?v=KXw7NK2W0aQ"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Abrir en YouTube
+        </a>
+      </figure>
+    )
+  }
 
   return (
     <>

@@ -1,6 +1,8 @@
 import { INSTITUTIONS } from '../data/team'
 
 export default function Home({ onNavigate }) {
+  const base = import.meta.env.BASE_URL
+
   return (
     <section className="section hero">
       <h1 className="hero-title">Bienvenido al Sistema de Monitoreo y Control Remoto</h1>
@@ -26,8 +28,8 @@ export default function Home({ onNavigate }) {
         <article className="card">
           <h3>Modo asistido</h3>
           <p>
-            Cuatro cámaras HD transmiten el estado de las consolas. El usuario remoto
-            indica las maniobras y un operador local las ejecuta, con audio y chat en simultáneo.
+            Un video en vivo muestra en una sola vista las cuatro consolas. El usuario remoto indica
+            las maniobras y un operador local las ejecuta, con audio y chat en simultáneo.
           </p>
         </article>
         <article className="card">
@@ -71,7 +73,15 @@ export default function Home({ onNavigate }) {
       <ul className="institutions">
         {INSTITUTIONS.map((i) => (
           <li key={i.name}>
-            <strong>{i.name}</strong>
+            {i.name === 'UNAHUR' ? (
+              <img
+                className="unahur-logo"
+                src={`${base}logo-unahur-vertical.png`}
+                alt="Universidad Nacional de Hurlingham"
+              />
+            ) : (
+              <strong>{i.name}</strong>
+            )}
             <span>{i.detail}</span>
           </li>
         ))}

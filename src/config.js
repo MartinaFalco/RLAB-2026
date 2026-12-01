@@ -9,6 +9,7 @@ export const LINK_MODE = env.VITE_LINK_MODE === 'websocket' ? 'websocket' : 'moc
 export const WS_URL = env.VITE_WS_URL || 'ws://localhost:8000/ws'
 export const SESSION_TOKEN = env.VITE_SESSION_TOKEN || ''
 export const DEFAULT_MODE = env.VITE_DEFAULT_MODE === 'autonomo' ? 'autonomo' : 'asistido'
+export const LIVE_URL = env.VITE_LIVE_URL || ''
 
 /** Periodo de muestreo de la telemetria simulada, en ms. */
 export const MOCK_PERIOD_MS = 500

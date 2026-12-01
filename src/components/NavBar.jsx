@@ -1,6 +1,11 @@
 export default function NavBar({ sections, active, onChange }) {
   return (
     <nav className="navbar" aria-label="Secciones">
+      <img
+        className="navbar-logo"
+        src={`${import.meta.env.BASE_URL}logo-unahur-horizontal.png`}
+        alt="Universidad Nacional de Hurlingham"
+      />
       {sections.map((s) => (
         <button
           key={s.id}
