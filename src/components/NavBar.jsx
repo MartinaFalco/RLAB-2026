@@ -3,7 +3,7 @@ export default function NavBar({ sections, active, onChange }) {
     <nav className="navbar" aria-label="Secciones">
       <img
         className="navbar-logo"
-        src={`${import.meta.env.BASE_URL}logo-unahur-horizontal.png`}
+        src={`${import.meta.env.BASE_URL}logo-unahur-vertical.png`}
         alt="Universidad Nacional de Hurlingham"
       />
       {sections.map((s) => (

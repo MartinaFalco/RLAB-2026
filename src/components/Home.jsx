@@ -5,7 +5,7 @@ export default function Home({ onNavigate }) {
 
   return (
     <section className="section hero">
-      <h1 className="hero-title">Bienvenido al Sistema de Monitoreo y Control Remoto</h1>
+      <h1 className="hero-title">Sistema de Monitoreo y Control Remoto</h1>
       <p className="hero-subtitle">
         Simulador de control de pozos ESIM-PDS9B · UNAHUR (Universidad Nacional de Hurlingham)
       </p>
@@ -73,15 +73,7 @@ export default function Home({ onNavigate }) {
       <ul className="institutions">
         {INSTITUTIONS.map((i) => (
           <li key={i.name}>
-            {i.name === 'UNAHUR' ? (
-              <img
-                className="unahur-logo"
-                src={`${base}logo-unahur-vertical.png`}
-                alt="Universidad Nacional de Hurlingham"
-              />
-            ) : (
-              <strong>{i.name}</strong>
-            )}
+            
             <span>{i.detail}</span>
           </li>
         ))}
