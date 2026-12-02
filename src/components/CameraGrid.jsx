@@ -17,8 +17,11 @@ function CameraGrid() {
       <figure className="camera live-camera">
         <div className="live-frame">
           <iframe
+            width="1337"
+            height="752"
             src={LIVE_URL}
-            title="RLAB 2026"
+            title="RLAB"
+            frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
@@ -30,7 +33,7 @@ function CameraGrid() {
         </figcaption>
         <a
           className="live-link"
-          href="https://www.youtube.com/watch?v=KXw7NK2W0aQ"
+          href="https://www.youtube.com/watch?v=Qsd_kWjkLN4"
           target="_blank"
           rel="noreferrer"
         >

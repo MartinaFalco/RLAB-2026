@@ -30,9 +30,9 @@ export default function Charts({ samples, selected, onClear }) {
   }, [samples, ventana])
 
   return (
-    <section className="charts">
+    <details className="charts" open>
+      <summary>Gráficos</summary>
       <div className="charts-header">
-        <h2>Gráficos</h2>
         <div className="charts-tools">
           <label className="window-picker">
             Segundos a mostrar: <strong>{ventana} s</strong>
@@ -129,6 +129,6 @@ export default function Charts({ samples, selected, onClear }) {
           Descargar CSV (todas las variables)
         </button>
       </div>
-    </section>
+    </details>
   )
 }

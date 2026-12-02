@@ -51,7 +51,7 @@ En total la web expone **37 comandos** sobre las cuatro consolas y **28 canales 
 |---|---|
 | **Inicio** | Presentación del sistema, las dos líneas de remotización (asistida y autónoma) e instituciones participantes. |
 | **Modelo 3D** | Vista interactiva del puesto (rotación, zoom y desplazamiento) construida con three.js. Hoy es esquemática y se reemplaza por un `.glb` cuando se releve el equipo. |
-| **Controles del Simulador** | El corazón del sitio, con dos vistas sobre el mismo estado: **Panel de control** (indicadores en vivo, selección de variables, escenarios del instructor, tarjetas de comando, video en vivo en una sola vista con las cuatro consolas, límites de alarma, eventos y gráficos con exportación a CSV) y **Consolas interactivas** (réplica dibujada de las cuatro consolas, con sus instrumentos y mandos). |
+| **Controles del Simulador** | El corazón del sitio, con dos vistas sobre el mismo estado: **Panel de control** (indicadores en vivo, selección de variables, escenarios del instructor, video en vivo, límites de alarma, eventos y gráficos con exportación a CSV) y **Consolas interactivas** (réplica dibujada de las cuatro consolas, con sus instrumentos y mandos). |
 | **¿Cómo funciona?** | Sub-pestañas *El Simulador* (fichas de cada consola), *Resumen* (qué calcula el simulador, prácticas previstas y esquema de conexión), *Sensores y actuadores* (tablas de canales y mapeo de E/S) y *Galería*. |
 | **El equipo** | Integrantes y roles. |
 
@@ -244,7 +244,7 @@ Con ese esquema, el `.env` de producción queda:
 ```
 VITE_LINK_MODE=websocket
 VITE_WS_URL=wss://simulador.unahur.edu.ar/ws
-VITE_LIVE_URL="https://www.youtube.com/embed/KXw7NK2W0aQ?autoplay=1&mute=1&rel=0&modestbranding=1"
+VITE_LIVE_URL="https://www.youtube.com/embed/Qsd_kWjkLN4"
 ...
 ```
 
@@ -343,7 +343,7 @@ npx gh-pages -d dist
    Configuración de video en vivo en `.env` (se recomienda dejar la URL entre comillas):
 
    ```dotenv
-   VITE_LIVE_URL="https://www.youtube.com/embed/KXw7NK2W0aQ?autoplay=1&mute=1&rel=0&modestbranding=1"
+   VITE_LIVE_URL="https://www.youtube.com/embed/Qsd_kWjkLN4"
    ```
 
 ### 6.3 Conexión con el hardware (pasar de demo a real)

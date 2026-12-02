@@ -5,7 +5,7 @@ import InteractiveConsoles from './InteractiveConsoles'
 /**
  * Sección "Controles del Simulador", con dos vistas sobre el mismo estado:
  *
- *   · Panel de control      — tarjetas con todos los comandos, gráficos y CSV.
+ *   · Panel de control      — telemetría, video en vivo, alarmas, gráficos y CSV.
  *   · Consolas interactivas — réplica de las cuatro consolas físicas.
  *
  * Las dos comparten el mismo enlace con el simulador, así que lo que se acciona

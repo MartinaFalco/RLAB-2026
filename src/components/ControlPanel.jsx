@@ -1,9 +1,8 @@
 import { useState } from 'react'
-import ControlCard from './ControlCard'
 import CameraGrid from './CameraGrid'
 import Charts from './Charts'
 import AlarmSettings from './AlarmSettings'
-import { CONSOLES, SCENARIOS } from '../data/controls'
+import { SCENARIOS } from '../data/controls'
 import {
   CHANNELS_BY_ID,
   CHANNEL_GROUPS,
@@ -47,8 +46,8 @@ export default function ControlPanel({ link }) {
       </div>
 
       {/* ---- Selección de variables a graficar ---- */}
-      <div className="selector">
-        <h2>Seleccionar gráficos a mostrar</h2>
+      <details className="selector" open>
+        <summary>Seleccionar gráficos a mostrar</summary>
         <div className="selector-groups">
           {CHANNEL_GROUPS.map((grupo) => (
             <div key={grupo} className="selector-group">
@@ -82,7 +81,9 @@ export default function ControlPanel({ link }) {
             Selección por defecto
           </button>
         </div>
-      </div>
+      </details>
+
+      <Charts samples={link.samples} selected={selected} onClear={link.clearSamples} />
 
       {/* ---- Escenario del instructor ---- */}
       <div className="scenario">
@@ -104,27 +105,17 @@ export default function ControlPanel({ link }) {
         </div>
       </div>
 
-      {/* ---- Controles + cámaras ---- */}
-      <div className="panel-body">
-        <div className="consoles">
-          {CONSOLES.map((c) => (
-            <ControlCard
-              key={c.id}
-              consola={c}
-              values={link.controls}
-              onChange={link.setControl}
-              onAction={link.runAction}
-              disabled={!esOperador}
-            />
-          ))}
+      <div className="panel-video">
+        <h2>Video en vivo</h2>
+        <CameraGrid />
+      </div>
+
+      <div className="panel-alerts">
+        <div className="panel-alert-column">
+          <AlarmSettings last={link.last} onAlarm={link.pushAlarm} />
         </div>
 
-        <div className="panel-side">
-          <h2>Cámaras del laboratorio</h2>
-          <CameraGrid />
-
-          <AlarmSettings last={link.last} onAlarm={link.pushAlarm} />
-
+        <div className="panel-alert-column panel-events">
           <h2>Eventos y alarmas</h2>
           <ul className="alarm-list">
             {link.alarms.length === 0 && <li className="muted">Sin eventos registrados en esta sesión.</li>}
@@ -138,7 +129,6 @@ export default function ControlPanel({ link }) {
         </div>
       </div>
 
-      <Charts samples={link.samples} selected={selected} onClear={link.clearSamples} />
     </section>
   )
 }
