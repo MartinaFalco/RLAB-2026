@@ -244,7 +244,7 @@ Con ese esquema, el `.env` de producción queda:
 ```
 VITE_LINK_MODE=websocket
 VITE_WS_URL=wss://simulador.unahur.edu.ar/ws
-VITE_LIVE_URL="https://www.youtube.com/embed/Qsd_kWjkLN4"
+VITE_LIVE_URL="https://www.youtube.com/embed/khmEXvYxmHk"
 ...
 ```
 
@@ -343,7 +343,7 @@ npx gh-pages -d dist
    Configuración de video en vivo en `.env` (se recomienda dejar la URL entre comillas):
 
    ```dotenv
-   VITE_LIVE_URL="https://www.youtube.com/embed/Qsd_kWjkLN4"
+   VITE_LIVE_URL="https://www.youtube.com/embed/khmEXvYxmHk"
    ```
 
 ### 6.3 Conexión con el hardware (pasar de demo a real)

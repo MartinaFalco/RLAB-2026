@@ -45,6 +45,11 @@ export default function ControlPanel({ link }) {
         })}
       </div>
 
+      <div className="panel-video">
+        <h2>Video en vivo</h2>
+        <CameraGrid />
+      </div>
+
       {/* ---- Selección de variables a graficar ---- */}
       <details className="selector" open>
         <summary>Seleccionar gráficos a mostrar</summary>
@@ -103,11 +108,6 @@ export default function ControlPanel({ link }) {
             </button>
           ))}
         </div>
-      </div>
-
-      <div className="panel-video">
-        <h2>Video en vivo</h2>
-        <CameraGrid />
       </div>
 
       <div className="panel-alerts">

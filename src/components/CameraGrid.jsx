@@ -11,6 +11,10 @@ import LocalCamera from './LocalCamera'
 function CameraGrid() {
   const [assignmentRevision, setAssignmentRevision] = useState(0)
   const [isAssignmentOpen, setIsAssignmentOpen] = useState(false)
+  const liveVideoId = LIVE_URL.match(/youtube\.com\/embed\/([^?&#]+)/)?.[1]
+  const liveWatchUrl = liveVideoId
+    ? `https://www.youtube.com/watch?v=${liveVideoId}`
+    : LIVE_URL
 
   if (LIVE_URL) {
     return (
@@ -20,7 +24,7 @@ function CameraGrid() {
             width="1337"
             height="752"
             src={LIVE_URL}
-            title="RLAB"
+            title="Mi transmisión"
             frameBorder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
@@ -33,7 +37,7 @@ function CameraGrid() {
         </figcaption>
         <a
           className="live-link"
-          href="https://www.youtube.com/watch?v=Qsd_kWjkLN4"
+          href={liveWatchUrl}
           target="_blank"
           rel="noreferrer"
         >
