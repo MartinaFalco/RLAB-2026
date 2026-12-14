@@ -1,4 +1,5 @@
-import { Defs, Display, Gauge, Grupo, Knob, Led, Lever, Mini, PushButton, Rotulo, SlideLever, Switch } from './ConsoleParts'
+import { memo } from 'react'
+import { CONSOLE_HEIGHT, Defs, Display, Gauge, Grupo, Knob, Led, Lever, Mini, PushButton, Rotulo, SlideLever, Switch } from './ConsoleParts'
 
 /**
  * Réplica interactiva de las cuatro consolas portátiles del ESIM-PDS9B.
@@ -55,7 +56,7 @@ function llaveBool(value, offLabel, onLabel) {
  * Consola del BOP
  * ================================================================== */
 
-export function BopConsole({ values, t, onControl, onAction, onInstrument, onCalibrate, testMode }) {
+export const BopConsole = memo(function BopConsole({ values, t, onControl, onAction, onInstrument, onCalibrate, testMode }) {
   const inst = (id, label, unit, decimals = 2) => ({
     onClick: testMode ? () => onInstrument({ id, label, unit, decimals }) : undefined,
     interactivo: testMode,
@@ -224,13 +225,13 @@ export function BopConsole({ values, t, onControl, onAction, onInstrument, onCal
       </text>
     </svg>
   )
-}
+})
 
 /* ================================================================== *
  * Consola del estrangulador
  * ================================================================== */
 
-export function ChokeConsole({ values, t, onControl, onAction, onInstrument, onCalibrate, testMode }) {
+export const ChokeConsole = memo(function ChokeConsole({ values, t, onControl, onAction, onInstrument, onCalibrate, testMode }) {
   const inst = (id, label, unit, decimals = 2) => ({
     onClick: testMode ? () => onInstrument({ id, label, unit, decimals }) : undefined,
     interactivo: testMode,
@@ -238,10 +239,10 @@ export function ChokeConsole({ values, t, onControl, onAction, onInstrument, onC
   const spmTotal = (t?.spm1 || 0) + (t?.spm2 || 0)
 
   return (
-    <svg viewBox="0 0 420 600" className="consola-svg" role="img" aria-label="Consola del estrangulador">
+    <svg viewBox={`0 0 420 ${CONSOLE_HEIGHT}`} className="consola-svg" role="img" aria-label="Consola del estrangulador">
       <Defs />
       <BrilloDefs />
-      <Cuerpo w={420} h={600} color={COLORES.choke} />
+      <Cuerpo w={420} h={CONSOLE_HEIGHT} color={COLORES.choke} />
 
       <Display cx={210} cy={45} value={t?.kill_line_pressure} label="KILL LINE PRESSURE" {...inst('kill_line_pressure', 'KILL LINE', 'psi')} />
 
@@ -275,7 +276,7 @@ export function ChokeConsole({ values, t, onControl, onAction, onInstrument, onC
       {/* Palanca del estrangulador */}
       <Lever
         cx={175}
-        cy={450}
+        cy={480}
         alto={66}
         options={['ABRIR', 'MANTENER', 'CERRAR']}
         value={values.choke_valve}
@@ -287,11 +288,11 @@ export function ChokeConsole({ values, t, onControl, onAction, onInstrument, onC
       />
 
       {/* Indicador de posición, graduado en octavos como el real */}
-      <PositionIndicator cx={330} cy={400} r={46} value={t?.choke_position ?? 100} />
+      <PositionIndicator cx={330} cy={430} r={46} value={t?.choke_position ?? 100} />
 
       <Switch
         cx={85}
-        cy={520}
+        cy={580}
         r={11}
         {...llaveBool(values.choke_select, 'CHOKE1', 'CHOKE2')}
         label="CHOKE SELECT"
@@ -299,7 +300,7 @@ export function ChokeConsole({ values, t, onControl, onAction, onInstrument, onC
       />
       <Knob
         cx={330}
-        cy={515}
+        cy={575}
         r={17}
         value={values.hydraulic_regulator}
         label="HYDRAULIC REGULATOR"
@@ -307,12 +308,12 @@ export function ChokeConsole({ values, t, onControl, onAction, onInstrument, onC
         onCalibrate={() => onCalibrate({ id: 'hydraulic_regulator', label: 'HYDRAULIC REGULATOR', unit: '%' })}
       />
 
-      <text x="200" y="578" fontSize="8" fill="#0f172a" letterSpacing="1">
+      <text x="200" y="634" fontSize="8" fill="#0f172a" letterSpacing="1">
         ETECH SIMULATION
       </text>
     </svg>
   )
-}
+})
 
 /** Indicador de posición del choke: 0 (OPEN) a 100 % (CLOSE), en octavos. */
 function PositionIndicator({ cx, cy, r, value }) {
@@ -354,17 +355,17 @@ function PositionIndicator({ cx, cy, r, value }) {
  * Consola del perforador
  * ================================================================== */
 
-export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate, testMode }) {
+export const DrillerConsole = memo(function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate, testMode }) {
   const inst = (id, label, unit, decimals = 2) => ({
     onClick: testMode ? () => onInstrument({ id, label, unit, decimals }) : undefined,
     interactivo: testMode,
   })
 
   return (
-    <svg viewBox="0 0 420 600" className="consola-svg" role="img" aria-label="Consola del perforador">
+    <svg viewBox={`0 0 420 ${CONSOLE_HEIGHT}`} className="consola-svg" role="img" aria-label="Consola del perforador">
       <Defs />
       <BrilloDefs />
-      <Cuerpo w={420} h={600} color={COLORES.driller} />
+      <Cuerpo w={420} h={CONSOLE_HEIGHT} color={COLORES.driller} />
 
       <Gauge cx={90} cy={78} r={46} value={t?.presion_bomba} max={5000} label="PUMP PRESSURE" unit="bar" unit2="psi" {...inst('presion_bomba', 'PUMP PRESSURE', 'psi')} />
       <Gauge cx={205} cy={78} r={46} value={(t?.rt_torque || 0) / 1000} max={50} label="TD/RT TORQUE" unit="klb.ft" unit2="kN.m" {...inst('rt_torque', 'TD/RT TORQUE', 'ft·lb')} />
@@ -396,7 +397,7 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
 
       <Switch
         cx={72}
-        cy={350}
+        cy={395}
         r={12}
         {...llaveBool(values.pump1_clutch, 'OFF', 'ON')}
         label="PUMP1 CLUTCH"
@@ -404,7 +405,7 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
       />
       <Switch
         cx={162}
-        cy={350}
+        cy={395}
         r={12}
         {...llaveBool(values.pump2_clutch, 'OFF', 'ON')}
         label="PUMP2 CLUTCH"
@@ -412,7 +413,7 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
       />
       <Switch
         cx={252}
-        cy={350}
+        cy={395}
         r={12}
         vertical
         options={['HIGH', 'OFF', 'LOW']}
@@ -422,7 +423,7 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
       />
       <PushButton
         cx={340}
-        cy={350}
+        cy={395}
         r={12}
         color={values.auxiliary_brake ? '#38bdf8' : '#1d4ed8'}
         label="AUXILIARY BRAKE"
@@ -431,7 +432,7 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
 
       <Knob
         cx={72}
-        cy={490}
+        cy={550}
         value={values.pump1_spm}
         max={120}
         label="PUMP1 SPM"
@@ -440,7 +441,7 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
       />
       <Knob
         cx={162}
-        cy={490}
+        cy={550}
         value={values.pump2_spm}
         max={120}
         label="PUMP2 SPM"
@@ -449,7 +450,7 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
       />
       <Knob
         cx={252}
-        cy={490}
+        cy={550}
         value={values.drawworks_throttle}
         label="DRAWWORKS THROTTLE"
         onChange={(v) => onControl('drawworks_throttle', Math.round(v))}
@@ -457,69 +458,69 @@ export function DrillerConsole({ values, t, onControl, onInstrument, onCalibrate
       />
       <SlideLever
         cx={345}
-        cy={480}
+        cy={550}
         alto={78}
         value={values.driller_brake}
         label="DRILLER BRAKE"
         onChange={(v) => onControl('driller_brake', Math.round(v / 5) * 5)}
       />
 
-      <text x="36" y="568" fontSize="8" fill="#0f172a" letterSpacing="1">
+      <text x="36" y="634" fontSize="8" fill="#0f172a" letterSpacing="1">
         ETECH SIMULATION
       </text>
     </svg>
   )
-}
+})
 
 /* ================================================================== *
  * Consola del top drive
  * ================================================================== */
 
-export function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrate, testMode }) {
+export const TopDriveConsole = memo(function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrate, testMode }) {
   const inst = (id, label, unit, decimals = 2) => ({
     onClick: testMode ? () => onInstrument({ id, label, unit, decimals }) : undefined,
     interactivo: testMode,
   })
 
   return (
-    <svg viewBox="0 0 420 600" className="consola-svg" role="img" aria-label="Consola del top drive">
+    <svg viewBox={`0 0 420 ${CONSOLE_HEIGHT}`} className="consola-svg" role="img" aria-label="Consola del top drive">
       <Defs />
       <BrilloDefs />
-      <Cuerpo w={420} h={600} color={COLORES.topDrive} />
+      <Cuerpo w={420} h={CONSOLE_HEIGHT} color={COLORES.topDrive} />
 
       <Gauge cx={120} cy={95} r={58} value={(t?.td_torque || 0) / 1000} max={75} label="TORQUE" unit="klb.ft" unit2="kN.m" {...inst('td_torque', 'TORQUE', 'ft·lb')} />
       <Gauge cx={300} cy={95} r={58} value={t?.td_speed} max={300} label="SPEED" unit2="RPM" {...inst('td_speed', 'SPEED', 'rpm')} />
 
       {/* IBOP */}
-      <Grupo x={35} y={185} w={160} h={120} />
-      <Led cx={115} cy={212} r={8} on={values.ibop} color="#ef4444" />
-      <Rotulo cx={115} cy={232} texto="IBOP" />
+      <Grupo x={35} y={200} w={160} h={135} />
+      <Led cx={115} cy={227} r={8} on={values.ibop} color="#ef4444" />
+      <Rotulo cx={115} cy={247} texto="IBOP" />
       <Switch
         cx={115}
-        cy={272}
+        cy={287}
         r={12}
         {...llaveBool(values.ibop, 'OPEN', 'CLOSE')}
         onChange={(v) => onControl('ibop', v === 'CLOSE')}
       />
 
       {/* Traba de la torreta */}
-      <Grupo x={225} y={185} w={160} h={120} />
-      <Led cx={305} cy={212} r={8} on={values.locking_pin} color="#ef4444" />
-      <Rotulo cx={305} cy={232} texto="LOCKING" />
-      <Rotulo cx={305} cy={250} texto="LOCKING PIN" />
+      <Grupo x={225} y={200} w={160} h={135} />
+      <Led cx={305} cy={227} r={8} on={values.locking_pin} color="#ef4444" />
+      <Rotulo cx={305} cy={247} texto="LOCKING" />
+      <Rotulo cx={305} cy={265} texto="LOCKING PIN" />
       <Switch
         cx={305}
-        cy={272}
+        cy={287}
         r={12}
         {...llaveBool(values.locking_pin, 'UNLOCK', 'LOCK')}
         onChange={(v) => onControl('locking_pin', v === 'LOCK')}
       />
 
       {/* Links y clamp */}
-      <Grupo x={30} y={335} w={225} h={140} />
+      <Grupo x={30} y={360} w={225} h={160} />
       <Switch
         cx={80}
-        cy={370}
+        cy={400}
         r={12}
         options={['CCW', 'CENTRO', 'CW']}
         labels={['CCW', '', 'CW']}
@@ -527,20 +528,20 @@ export function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrat
         label="LINK ROTATION"
         onChange={(v) => onControl('link_rotation', v)}
       />
-      <Led cx={195} cy={370} r={9} on={values.link_rotation === 'CENTRO'} color="#ef4444" />
-      <Rotulo cx={195} cy={392} texto="LINK CENTER" />
-      <Rotulo cx={80} cy={420} texto="CLAMP" />
+      <Led cx={195} cy={400} r={9} on={values.link_rotation === 'CENTRO'} color="#ef4444" />
+      <Rotulo cx={195} cy={425} texto="LINK CENTER" />
+      <Rotulo cx={80} cy={455} texto="CLAMP" />
       <Switch
         cx={80}
-        cy={445}
+        cy={485}
         r={12}
         {...llaveBool(values.clamp, 'OPEN', 'CLOSE')}
         onChange={(v) => onControl('clamp', v === 'CLOSE')}
       />
-      <Rotulo cx={195} cy={420} texto="LINK TILTING" />
+      <Rotulo cx={195} cy={455} texto="LINK TILTING" />
       <Switch
         cx={195}
-        cy={445}
+        cy={485}
         r={12}
         options={['REAR', 'CENTRO', 'FRONT']}
         labels={['REAR', '', 'FRONT']}
@@ -551,7 +552,7 @@ export function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrat
       {/* Operación y dirección */}
       <Switch
         cx={330}
-        cy={370}
+        cy={400}
         r={13}
         options={['DRILL', 'SPIN', 'TORQUE']}
         value={values.td_operation}
@@ -560,7 +561,7 @@ export function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrat
       />
       <Switch
         cx={330}
-        cy={448}
+        cy={488}
         r={13}
         options={['CCW', 'STOP', 'CW']}
         value={values.td_direction}
@@ -570,7 +571,7 @@ export function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrat
 
       <Knob
         cx={105}
-        cy={525}
+        cy={575}
         r={19}
         value={values.td_drilling_torque}
         label="DRILLING TORQUE"
@@ -579,7 +580,7 @@ export function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrat
       />
       <Knob
         cx={320}
-        cy={525}
+        cy={575}
         r={19}
         value={values.td_throttle}
         label="THROTTLE"
@@ -587,17 +588,17 @@ export function TopDriveConsole({ values, t, onControl, onInstrument, onCalibrat
         onCalibrate={() => onCalibrate({ id: 'td_throttle', label: 'THROTTLE', unit: '%' })}
       />
 
-      <text x="150" y="570" fontSize="8" fill="#0f172a" letterSpacing="1">
+      <text x="150" y="634" fontSize="8" fill="#0f172a" letterSpacing="1">
         ETECH SIMULATION
       </text>
     </svg>
   )
-}
+})
 
-/** Catálogo de consolas para el menú lateral. */
+/** Catálogo de consolas para la fila interactiva. */
 export const CONSOLAS_INTERACTIVAS = [
-  { id: 'bop', nombre: 'BOP', componente: BopConsole, color: COLORES.bop.cuerpo },
-  { id: 'choke', nombre: 'Consola del estrangulador', componente: ChokeConsole, color: COLORES.choke.cuerpo },
-  { id: 'driller', nombre: 'Consola del perforador', componente: DrillerConsole, color: COLORES.driller.cuerpo },
-  { id: 'topDrive', nombre: 'Consola del top drive', componente: TopDriveConsole, color: COLORES.topDrive.cuerpo },
+  { id: 'bop', titulo: 'BOP', componente: BopConsole },
+  { id: 'choke', titulo: 'Estrangulador', componente: ChokeConsole },
+  { id: 'driller', titulo: 'Perforador', componente: DrillerConsole },
+  { id: 'topDrive', titulo: 'Top drive', componente: TopDriveConsole },
 ]

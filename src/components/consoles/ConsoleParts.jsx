@@ -8,6 +8,8 @@
 
 const RAD = Math.PI / 180
 
+export const CONSOLE_HEIGHT = 660
+
 /** Punto sobre un círculo, con 0° a la derecha y ángulos crecientes horarios. */
 function punto(cx, cy, r, grados) {
   return [cx + r * Math.cos(grados * RAD), cy + r * Math.sin(grados * RAD)]
@@ -23,6 +25,18 @@ function capturar(e) {
     e.target.setPointerCapture?.(e.pointerId)
   } catch {
     /* el arrastre sigue funcionando mientras el puntero esté sobre la pieza */
+  }
+}
+
+function puntoSvgDesdeEvento(e) {
+  const svg = e.target.ownerSVGElement || e.target
+  const rect = svg.getBoundingClientRect()
+  if (!rect.width || !rect.height) return null
+
+  const viewBox = svg.viewBox.baseVal
+  return {
+    x: viewBox.x + ((e.clientX - rect.left) / rect.width) * viewBox.width,
+    y: viewBox.y + ((e.clientY - rect.top) / rect.height) * viewBox.height,
   }
 }
 
@@ -196,21 +210,14 @@ export function Knob({ cx, cy, r = 17, value = 0, min = 0, max = 100, label, onC
   const [px, py] = punto(cx, cy, r * 0.62, angulo)
 
   const desdeEvento = (e) => {
-    const svg = e.target.ownerSVGElement || e.target
-    const pt = svg.createSVGPoint()
-    pt.x = e.clientX
-    pt.y = e.clientY
-    const local = pt.matrixTransform(svg.getScreenCTM().inverse())
+    const local = puntoSvgDesdeEvento(e)
+    if (!local) return null
+
     let g = (Math.atan2(local.y - cy, local.x - cx) / RAD + 360) % 360
     // El recorrido útil va de 135° a 405°; fuera de eso se satura.
     if (g < 135) g += 360
     const f = Math.max(0, Math.min(1, (g - 135) / 270))
     return min + f * (max - min)
-  }
-
-  const mover = (e) => {
-    if (e.buttons !== 1) return
-    onChange?.(desdeEvento(e))
   }
 
   const marcas = [0, 0.25, 0.5, 0.75, 1].map((f) => {
@@ -224,10 +231,15 @@ export function Knob({ cx, cy, r = 17, value = 0, min = 0, max = 100, label, onC
     <g
       className="pieza pieza-knob"
       onPointerDown={(e) => {
-        onChange?.(desdeEvento(e))
+        const valor = desdeEvento(e)
+        if (valor !== null) onChange?.(valor)
         capturar(e)
       }}
-      onPointerMove={mover}
+      onPointerMove={(e) => {
+        if (e.buttons !== 1) return
+        const valor = desdeEvento(e)
+        if (valor !== null) onChange?.(valor)
+      }}
       onDoubleClick={() => onCalibrate?.()}
     >
       {marcas}
@@ -295,11 +307,8 @@ export function SlideLever({ cx, cy, alto = 80, value = 0, label, onChange }) {
   const y = cy - alto / 2 + frac * alto
 
   const desdeEvento = (e) => {
-    const svg = e.target.ownerSVGElement || e.target
-    const pt = svg.createSVGPoint()
-    pt.x = e.clientX
-    pt.y = e.clientY
-    const local = pt.matrixTransform(svg.getScreenCTM().inverse())
+    const local = puntoSvgDesdeEvento(e)
+    if (!local) return null
     return Math.max(0, Math.min(100, ((local.y - (cy - alto / 2)) / alto) * 100))
   }
 
@@ -307,10 +316,15 @@ export function SlideLever({ cx, cy, alto = 80, value = 0, label, onChange }) {
     <g
       className="pieza pieza-knob"
       onPointerDown={(e) => {
-        onChange?.(desdeEvento(e))
+        const valor = desdeEvento(e)
+        if (valor !== null) onChange?.(valor)
         capturar(e)
       }}
-      onPointerMove={(e) => e.buttons === 1 && onChange?.(desdeEvento(e))}
+      onPointerMove={(e) => {
+        if (e.buttons !== 1) return
+        const valor = desdeEvento(e)
+        if (valor !== null) onChange?.(valor)
+      }}
     >
       <rect x={cx - 4} y={cy - alto / 2} width="8" height={alto} rx="4" fill="#334155" />
       <Mini x={cx + 12} y={cy - alto / 2 + 4} texto="+" anchor="start" />
