@@ -9,7 +9,17 @@ export const LINK_MODE = env.VITE_LINK_MODE === 'websocket' ? 'websocket' : 'moc
 export const WS_URL = env.VITE_WS_URL || 'ws://localhost:8000/ws'
 export const SESSION_TOKEN = env.VITE_SESSION_TOKEN || ''
 export const DEFAULT_MODE = env.VITE_DEFAULT_MODE === 'autonomo' ? 'autonomo' : 'asistido'
-export const LIVE_URL = env.VITE_LIVE_URL || ''
+const fixedLiveUrl = env.VITE_LIVE_URL || ''
+const liveChannelId = env.VITE_YT_CHANNEL_ID || ''
+export const LIVE_URL = fixedLiveUrl || (liveChannelId
+  ? `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(liveChannelId)}&autoplay=1&mute=1&rel=0&modestbranding=1`
+  : '')
+const fixedVideoId = fixedLiveUrl.match(/youtube\.com\/embed\/([^?&#/]+)/)?.[1]
+export const LIVE_FALLBACK_URL = liveChannelId && !fixedLiveUrl
+  ? `https://www.youtube.com/channel/${encodeURIComponent(liveChannelId)}/live`
+  : fixedVideoId
+    ? `https://www.youtube.com/watch?v=${encodeURIComponent(fixedVideoId)}`
+    : ''
 
 /** Periodo de muestreo de la telemetria simulada, en ms. */
 export const MOCK_PERIOD_MS = 500

@@ -1,5 +1,5 @@
 import { memo, useState } from 'react'
-import { CAMERAS, LIVE_URL, cameraKind } from '../config'
+import { CAMERAS, LIVE_FALLBACK_URL, LIVE_URL, cameraKind } from '../config'
 import CameraSetup from './CameraSetup'
 import LocalCamera from './LocalCamera'
 
@@ -11,18 +11,12 @@ import LocalCamera from './LocalCamera'
 function CameraGrid() {
   const [assignmentRevision, setAssignmentRevision] = useState(0)
   const [isAssignmentOpen, setIsAssignmentOpen] = useState(false)
-  const liveVideoId = LIVE_URL.match(/youtube\.com\/embed\/([^?&#]+)/)?.[1]
-  const liveWatchUrl = liveVideoId
-    ? `https://www.youtube.com/watch?v=${liveVideoId}`
-    : LIVE_URL
 
   if (LIVE_URL) {
     return (
       <figure className="camera live-camera">
         <div className="live-frame">
           <iframe
-            width="1337"
-            height="752"
             src={LIVE_URL}
             title="Mi transmisión"
             frameBorder="0"
@@ -35,14 +29,16 @@ function CameraGrid() {
           <span className="rec" aria-hidden="true" />
           Vista general del laboratorio · En vivo
         </figcaption>
-        <a
-          className="live-link"
-          href={liveWatchUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Abrir en YouTube
-        </a>
+        {LIVE_FALLBACK_URL && (
+          <a
+            className="live-link"
+            href={LIVE_FALLBACK_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Abrir en YouTube
+          </a>
+        )}
       </figure>
     )
   }

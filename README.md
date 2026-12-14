@@ -330,9 +330,9 @@ npx gh-pages -d dist
    | HLS | 5–15 s | `ffmpeg` + Nginx. Solo si la latencia no importa. |
    | YouTube en vivo (no listado) | 10–30 s | OBS Studio compone las cuatro consolas en una escena; se pega la URL de embed en `VITE_LIVE_URL`. |
 
-   Si `VITE_LIVE_URL` tiene valor, la interfaz muestra ese video en una sola vista y no activa cámaras
-   locales. Si queda vacío, se usa la grilla de fuentes individuales: las URLs se cargan en
-   `VITE_CAM_1…VITE_CAM_4`. Para cámaras USB locales se usa `local:<nombre>#<indice>` como respaldo
+   La prioridad de video es `VITE_LIVE_URL` (video fijo) > `VITE_YT_CHANNEL_ID` (vivo actual del canal)
+   > grilla de cámaras individuales. La primera variable con valor muestra el video en una sola vista;
+   la grilla usa las fuentes individuales cargadas en `VITE_CAM_1…VITE_CAM_4`. Para cámaras USB locales se usa `local:<nombre>#<indice>` como respaldo
    (en `.env`, escribirlo entre comillas por el `#`);
    el botón **Asignar cámaras** permite fijar cada dispositivo por `deviceId` en el navegador.
    Las variables `VITE_CAM_1_ROTATE…VITE_CAM_4_ROTATE`
@@ -344,7 +344,11 @@ npx gh-pages -d dist
 
    ```dotenv
    VITE_LIVE_URL="https://www.youtube.com/embed/khmEXvYxmHk"
+   VITE_YT_CHANNEL_ID="UCv8rjLm_wnjCZBFIpls5Usg"
    ```
+
+   Deja `VITE_LIVE_URL` vacío para mostrar automáticamente la transmisión actual del canal indicado
+   por `VITE_YT_CHANNEL_ID`. Si ambas quedan vacías, se muestra la grilla de cámaras individuales.
 
 ### 6.3 Conexión con el hardware (pasar de demo a real)
 
