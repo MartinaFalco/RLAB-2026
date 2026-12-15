@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { memo, useCallback, useMemo, useState } from 'react'
 import { CONSOLAS_INTERACTIVAS } from './consoles/Panels'
 import { CHANNELS_BY_ID } from '../data/telemetry'
 
@@ -173,6 +173,19 @@ function InteractiveConsoles({ link }) {
     topDrive: { values: topDriveValues, telemetry: topDriveTelemetry },
   }
 
+  const aplicarControl = useCallback(
+    (id, valor) => {
+      link.setControl(id, valor)
+      if (typeof valor === 'boolean') {
+        link.pushAlarm(
+          'warning',
+          `Control actualizado: ${etiqueta(id)} ${valor ? 'activado' : 'desactivado'}`,
+        )
+      }
+    },
+    [link.pushAlarm, link.setControl],
+  )
+
   const onControl = useCallback(
     (id, valor) => {
       if (!esOperador) return
@@ -180,9 +193,9 @@ function InteractiveConsoles({ link }) {
         setConfirmar({ id, valor })
         return
       }
-      link.setControl(id, valor)
+      aplicarControl(id, valor)
     },
-    [esOperador, link.setControl],
+    [aplicarControl, esOperador],
   )
 
   const onAction = useCallback(
@@ -269,7 +282,7 @@ function InteractiveConsoles({ link }) {
               type="button"
               className="btn btn-danger"
               onClick={() => {
-                link.setControl(confirmar.id, confirmar.valor)
+                aplicarControl(confirmar.id, confirmar.valor)
                 setConfirmar(null)
               }}
             >
@@ -412,4 +425,4 @@ function Calibracion({ def, actual, onSave, onCancel }) {
   )
 }
 
-export default InteractiveConsoles
+export default memo(InteractiveConsoles)

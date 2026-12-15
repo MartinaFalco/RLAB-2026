@@ -709,7 +709,7 @@ code {
 
 .panel-video {
   margin: 0 auto 1.25rem;
-  max-width: min(1200px, 133.333vh);
+  max-width: min(1200px, 106.6667vh);
   width: 100%;
 }
 
@@ -891,7 +891,7 @@ input[type='range'] {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 75vh;
+  max-height: 60vh;
   border-radius: 10px;
   overflow: hidden;
   background: #000;

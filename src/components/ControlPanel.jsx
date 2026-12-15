@@ -2,6 +2,7 @@ import { useState } from 'react'
 import CameraGrid from './CameraGrid'
 import Charts from './Charts'
 import AlarmSettings from './AlarmSettings'
+import InteractiveConsoles from './InteractiveConsoles'
 import { SCENARIOS } from '../data/controls'
 import {
   CHANNELS_BY_ID,
@@ -20,35 +21,12 @@ export default function ControlPanel({ link }) {
 
   return (
     <section className="section panel">
-      {!esOperador && (
-        <div className="banner banner-info">
-          Estás en modo <strong>observador</strong>: podés ver la telemetría y las cámaras, pero los
-          comandos están bloqueados. Usá <strong>Solicitar control</strong> en la barra superior para
-          tomar el mando del simulador.
-        </div>
-      )}
-
-      {/* ---- Indicadores principales ---- */}
-      <div className="kpi-row">
-        {KPI_CHANNELS.map((id) => {
-          const ch = CHANNELS_BY_ID[id]
-          const valor = link.last?.[id]
-          return (
-            <div key={id} className="kpi" style={{ borderColor: ch.color }}>
-              <span className="kpi-label">{ch.label}</span>
-              <span className="kpi-value" style={{ color: ch.color }}>
-                {valor != null ? valor.toFixed(1) : '—'}
-                <small>{ch.unit}</small>
-              </span>
-            </div>
-          )
-        })}
-      </div>
-
       <div className="panel-video">
         <h2>Video en vivo</h2>
         <CameraGrid />
       </div>
+
+      <InteractiveConsoles link={link} />
 
       {/* ---- Selección de variables a graficar ---- */}
       <details className="selector" open>
@@ -110,6 +88,23 @@ export default function ControlPanel({ link }) {
         </div>
       </div>
 
+      {/* ---- Indicadores principales ---- */}
+      <div className="kpi-row">
+        {KPI_CHANNELS.map((id) => {
+          const ch = CHANNELS_BY_ID[id]
+          const valor = link.last?.[id]
+          return (
+            <div key={id} className="kpi" style={{ borderColor: ch.color }}>
+              <span className="kpi-label">{ch.label}</span>
+              <span className="kpi-value" style={{ color: ch.color }}>
+                {valor != null ? valor.toFixed(1) : '—'}
+                <small>{ch.unit}</small>
+              </span>
+            </div>
+          )
+        })}
+      </div>
+
       <div className="panel-alerts">
         <div className="panel-alert-column">
           <AlarmSettings last={link.last} onAlarm={link.pushAlarm} />
@@ -128,6 +123,14 @@ export default function ControlPanel({ link }) {
           </ul>
         </div>
       </div>
+
+      {!esOperador && (
+        <div className="banner banner-info">
+          Estás en modo <strong>observador</strong>: podés ver la telemetría y las cámaras, pero los
+          comandos están bloqueados. Usá <strong>Solicitar control</strong> en la barra superior para
+          tomar el mando del simulador.
+        </div>
+      )}
 
     </section>
   )
